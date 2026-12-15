@@ -1,0 +1,285 @@
+
+/* Tailwind v4 theme — real brand palette (teal / gold / ivory / wine) from
+   the team's reference build. Same class names as before (bg-ink-900,
+   text-brass-500, bg-emerald, etc.) so no component files needed editing —
+   only the underlying hex values changed. */
+/* ---- The green ----------------------------------------------------------
+
+   Every green in the panel now comes off one ramp, and the ramp holds a
+   single hue: ~163 degrees. That number is the whole point.
+
+   The greens this replaces sat between 168 and 175 degrees — teal. A teal
+   at middling lightness and middling saturation is the colour of municipal
+   signage and national flags, and no amount of gold laid over it reads as
+   luxury. The greens that DO read as regal — Brunswick, Castleton, British
+   racing — all sit between 155 and 165 degrees, and they are dark: they get
+   their richness from depth, not from saturation.
+
+   So the ramp is deep, and it is consistent. Nothing in the panel picks a
+   green that is not a step on it.
+
+     950  #030F0C   abyss — behind everything, the rubber-band ground
+     900  #041611   the floor of the dark page
+     850  #06201A   
+     800  #082A22   raised ground, native dropdown lists
+     750  #0A3529   the top of the dark page, where the light falls
+     700  #0D4234   headings on white
+     600  #10513F   
+     500  #15654E   the one mid-tone that is allowed to be seen
+     400  #1C8265   
+     300  #37A98A   
+     200  #7FC9B2   
+     100  #B6E2D3   
+
+   Gold (brass-*) is untouched. It is what makes the green read as a jewel
+   rather than as paint, and it only works against depth — which is why the
+   dark theme below is darker than what it replaces, not brighter.
+   ------------------------------------------------------------------------ */
+
+@theme {
+  /* The ink scale is a green-black, not a grey — the same hue as the ramp,
+     so text and surface belong to one family instead of two. */
+  --color-ink: #0A2A22;
+  --color-ink-50: #F0F5F3;
+  --color-ink-100: #E1E9E6;
+  --color-ink-400: #5E7570;  /* 5.0:1 on white — the caption tier */
+  --color-ink-600: #1D332C;
+  --color-ink-800: #123F33;
+  --color-ink-900: #0A2A22;
+
+  --color-ivory: #F6F1E7;
+  --color-ivory-100: #F6F1E7;
+  --color-ivory-200: #EFE8D9;
+
+  --color-brass: #C4A85D;
+  --color-brass-100: #F1E4C6;
+  --color-brass-300: #D8C287;
+  --color-brass-500: #C4A85D;
+  --color-brass-600: #AF8E52;
+  --color-brass-700: #6E5730; /* darkened: #8A6F3F measured 4.0:1 on white, just under AA */
+
+  /* Ramp steps 600, 500 and 700. The old --color-emerald-400 was #2F6B6B,
+     a desaturated teal that went grey against cream — it is the single
+     colour that made the panel look cheap, and it is gone. */
+  --color-emerald: #10513F;
+  --color-emerald-400: #15654E;
+  --color-emerald-600: #0D4234;
+
+  --color-rose: #5B2430;
+
+  --radius-card: 20px;
+  --shadow-card: 0 1px 2px rgba(14,43,38,0.05), 0 8px 24px -12px rgba(14,43,38,0.14);
+}
+
+@font-face {
+  font-family: "Ringtte";
+  src: url("/fonts/Ringtte.woff2") format("woff2"),
+       url("/fonts/Ringtte.woff") format("woff");
+  font-display: swap;
+}
+
+@theme {
+  --font-heading: "Ringtte", sans-serif;
+  --font-ticker: "Optika", sans-serif;
+  --font-sans: "Optika", sans-serif;
+}
+
+@font-face {
+  font-family: "Optika";
+  src: url("/fonts/Optika-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Optika";
+  src: url("/fonts/Optika-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Optika";
+  src: url("/fonts/Optika-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Optika";
+  src: url("/fonts/Optika-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Optika";
+  src: url("/fonts/Optika-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+/* The three typefaces that were sitting in /public/fonts unused.
+   Amiora, Choase and Giliant shipped with the project but had no @font-face
+   rule, so nothing could apply them — they were dead weight in the repo.
+   Declaring them here is what puts them in the Editor's font picker. */
+@font-face {
+  font-family: "Amiora";
+  src: url("/fonts/Amiora.woff2") format("woff2"),
+       url("/fonts/Amiora.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Choase";
+  src: url("/fonts/Choase.woff2") format("woff2"),
+       url("/fonts/Choase.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Giliant";
+  src: url("/fonts/Giliant.woff2") format("woff2"),
+       url("/fonts/Giliant.woff") format("woff");
+  font-display: swap;
+}
+
+/* Admin-set type size, with the responsive steps kept.
+ *
+ * The site's headings carry their sizes as Tailwind classes that already hold
+ * three breakpoints — 4rem desktop, 3.2rem tablet, 1.9rem phone. A single
+ * inline font-size from the Editor would flatten all three and leave a heading
+ * that fits a desktop overflowing a phone.
+ *
+ * So a component that has an admin size sets --pj-fs and takes this class
+ * instead of its built-in text-[...] class. The ratios below are the ones the
+ * design already used between its own breakpoints, so an edited heading steps
+ * down the way an unedited one does. A component with no admin size never gets
+ * this class and keeps its original Tailwind sizes untouched. */
+/* Matches any element the Editor has set a size on.
+ *
+ * Selecting on the inline property rather than a class is what keeps this
+ * out of the components: a component only has to spread the style object it
+ * already builds, with no second change to its className. Chasing a class
+ * through forty headings would have been forty chances to add the style and
+ * forget the class, which fails silently — the size simply would not apply.
+ *
+ * The :root prefix is load-bearing. Tailwind sizes these headings with
+ * text-[4rem], a single class; an attribute selector alone carries the same
+ * weight and would be settled by stylesheet order. :root lifts this above it
+ * so an admin size wins wherever it is set, and nothing wins where it is
+ * not. */
+:root [style*="--pj-fs"] { font-size: var(--pj-fs); }
+
+@media (max-width: 1024px) {
+  :root [style*="--pj-fs"] { font-size: calc(var(--pj-fs) * 0.8); }
+}
+
+@media (max-width: 430px) {
+  :root [style*="--pj-fs"] { font-size: calc(var(--pj-fs) * 0.5); }
+}
+
+* { box-sizing: border-box; }
+
+html, #root {
+  height: 100%;
+}
+
+/* Lenis (smooth scroll) adds .lenis to <html>. These are its own recommended
+   rules: the browser's smooth-scroll must stay off while Lenis eases the page
+   (two animations on one scroll is the classic judder), and an embedded frame
+   must not swallow the wheel. */
+/* Lenis learns how far the page can scroll by watching the size of <html>. With
+   the 100% height above, that box is always one screen tall and never changes,
+   so sections that load after the first paint go unnoticed: the wheel stops
+   where the page used to end and pulls the visitor back there. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+html.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+html.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* ---- Site cursor ----------------------------------------------------------
+   A soft, rounded arrow in the brand green with a thin white halo so it shows
+   on dark and light sections alike. It brightens to a fresh green over anything
+   clickable. It is the browser's own cursor, so it never lags, and text fields
+   keep their I-beam. Scoped to .web-theme so the admin dashboard keeps the
+   standard cursor. */
+.web-theme,
+.web-theme * {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 26 26'><path d='M5.5 4.5 L5.5 19 L9.3 15.6 L11.9 20.8 L14.3 19.7 L11.7 14.5 L16.6 14.5 Z' fill='white' stroke='white' stroke-width='5' stroke-linejoin='round'/><path d='M5.5 4.5 L5.5 19 L9.3 15.6 L11.9 20.8 L14.3 19.7 L11.7 14.5 L16.6 14.5 Z' fill='%230B5B5D' stroke='%230B5B5D' stroke-width='2.6' stroke-linejoin='round'/></svg>") 5 4, auto;
+}
+
+.web-theme a,
+.web-theme a *,
+.web-theme button,
+.web-theme button *,
+.web-theme label,
+.web-theme select,
+.web-theme summary,
+.web-theme [role="button"],
+.web-theme [role="button"] *,
+.web-theme [onclick] {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 26 26'><path d='M5.5 4.5 L5.5 19 L9.3 15.6 L11.9 20.8 L14.3 19.7 L11.7 14.5 L16.6 14.5 Z' fill='white' stroke='white' stroke-width='5' stroke-linejoin='round'/><path d='M5.5 4.5 L5.5 19 L9.3 15.6 L11.9 20.8 L14.3 19.7 L11.7 14.5 L16.6 14.5 Z' fill='%231F9D6E' stroke='%231F9D6E' stroke-width='2.6' stroke-linejoin='round'/></svg>") 5 4, auto;
+}
+
+.web-theme input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+.web-theme textarea {
+  cursor: text;
+}
+
+/* ---- Text selection (public site) ---------------------------------------
+   SelectionHighlight.jsx draws the highlight; the native one is hidden only
+   while it is running so selection never disappears if the script fails. */
+.has-selection-fx .web-theme ::selection {
+  background: transparent;
+}
+
+.selection-fx-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 99998;
+  pointer-events: none;
+}
+
+.selection-fx-rect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--color-brass) 38%, transparent);
+  box-shadow: inset 0 -2px 0 var(--color-brass-600);
+  mix-blend-mode: multiply;
+  transform-origin: left center;
+  clip-path: inset(0 100% 0 0);
+  animation: selection-fx-sweep 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: width 90ms ease-out, height 90ms ease-out;
+}
+
+@keyframes selection-fx-sweep {
+  from { clip-path: inset(0 100% 0 0 round 3px); opacity: 0.5; }
+  to   { clip-path: inset(0 0 0 0 round 3px); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selection-fx-rect { animation: none; clip-path: none; transition: none; }
+}
